@@ -1,0 +1,80 @@
+### Secrets / credentials — NEVER commit ###
+.env
+.env.*
+!.env.example
+*.env
+.envrc
+*.pem
+*.key
+*.p8
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.secret
+*.token
+id_rsa*
+id_ed25519*
+.npmrc
+.yarnrc
+credentials*.json
+*credentials*.json
+service-account*.json
+secrets/
+htpasswd
+
+### Local Spring config may contain DB passwords ###
+src/main/resources/application-local.properties
+src/main/resources/application-local.yml
+src/main/resources/application-*-local.properties
+src/main/resources/application-*-local.yml
+src/main/resources/application-secret.properties
+src/main/resources/application-secret.yml
+**/application-prod*.properties
+**/application-prod*.yml
+
+### Docker local overrides (may hold secrets) ###
+docker-compose.override.yml
+docker-compose.override.yaml
+
+### Java / Maven / Spring Boot ###
+target/
+HELP.md
+!.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings/
+.springBeans
+.sts4-cache
+
+### IntelliJ / editors ###
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+.history/
+
+### Node / React frontend ###
+frontend/node_modules/
+frontend/build/
+frontend/.cache/
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+### Generated SPA assets copied into the jar at package time ###
+src/main/resources/static/
+
+### Logs may contain tokens / personal data ###
+logs/
+*.log
+
+### OS ###
+.DS_Store
+Thumbs.db

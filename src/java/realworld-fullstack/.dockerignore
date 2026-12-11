@@ -1,0 +1,23 @@
+# Build context for the fullstack image.
+# Exclude everything that is regenerated inside the image.
+
+# secrets must never enter the build context
+.env
+.env.*
+!.env.example
+
+.git
+.gitignore
+.idea
+.DS_Store
+*.log
+
+# host-side build outputs
+target/
+logs/
+
+# host-side node_modules / build (rebuilt inside the node stage)
+frontend/node_modules
+frontend/build
+frontend/.idea
+frontend/.agentbridge

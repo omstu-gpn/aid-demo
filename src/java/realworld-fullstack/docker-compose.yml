@@ -1,0 +1,43 @@
+services:
+  realworld-mysql:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: "${MYSQL_ROOT_PASSWORD:?MYSQL_ROOT_PASSWORD is not set — cp .env.example .env}"
+    ports:
+      - "3308:3306"
+    volumes:
+      - realworld-mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-proot"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    networks:
+      - realworld-network
+
+  realworld-app:
+    build: .
+    image: realworld-fullstack:latest
+    container_name: realworld-app
+    command: ["/wait-for-it.sh", "realworld-mysql:3306", "-t", "60", "--", "java", "-jar", "/app/realworld.jar"]
+    environment:
+      SPRING_PROFILE: "dev"
+      DB_HOST: realworld-mysql
+      DB_PORT: "3306"
+      DB_USER: "${DB_USER:-root}"
+      DB_PASSWORD: "${DB_PASSWORD:?DB_PASSWORD is not set — cp .env.example .env}"
+      TOKEN_SECRET: "${TOKEN_SECRET:?TOKEN_SECRET is not set — cp .env.example .env}"
+    ports:
+      - "8080:8080"
+    depends_on:
+      realworld-mysql:
+        condition: service_healthy
+    networks:
+      - realworld-network
+
+volumes:
+  realworld-mysql-data:
+
+networks:
+  realworld-network:
+    driver: bridge
