@@ -1,0 +1,72 @@
+credentials:
+  system:
+    domainCredentials:
+      - credentials:
+          - usernamePassword:
+              scope: GLOBAL
+              id: "agent-ssh"
+              username: "jenkins"
+              password: "${AGENT_SSH_PASSWORD:-jenkins-demo}"
+
+jenkins:
+  numExecutors: 0
+  securityRealm:
+    local:
+      allowsSignup: false
+      users:
+        - id: "admin"
+          password: "${JENKINS_ADMIN_PASSWORD:-admin}"
+  authorizationStrategy:
+    loggedInUsersCanDoAnything:
+      allowAnonymousRead: false
+  nodes:
+    - permanent:
+        name: "java-agent"
+        remoteFS: "/home/jenkins/agent"
+        labelString: "java"
+        launcher:
+          ssh:
+            credentialsId: "agent-ssh"
+            host: "agent-java"
+            port: 22
+            javaPath: "/opt/java/openjdk/bin/java"
+            sshHostKeyVerificationStrategy:
+              nonVerifyingKeyVerificationStrategy: {}
+    - permanent:
+        name: "dotnet-agent"
+        remoteFS: "/home/jenkins/agent"
+        labelString: "dotnet csharp"
+        launcher:
+          ssh:
+            credentialsId: "agent-ssh"
+            host: "agent-dotnet"
+            port: 22
+            javaPath: "/opt/java/openjdk/bin/java"
+            sshHostKeyVerificationStrategy:
+              nonVerifyingKeyVerificationStrategy: {}
+    - permanent:
+        name: "python-agent"
+        remoteFS: "/home/jenkins/agent"
+        labelString: "python"
+        launcher:
+          ssh:
+            credentialsId: "agent-ssh"
+            host: "agent-python"
+            port: 22
+            javaPath: "/opt/java/openjdk/bin/java"
+            sshHostKeyVerificationStrategy:
+              nonVerifyingKeyVerificationStrategy: {}
+
+unclassified:
+  globalLibraries:
+    libraries:
+      - name: "jenkins-aid-lib"
+        defaultVersion: "main"
+        implicit: false
+        allowVersionOverride: true
+        includeInChangesets: true
+        retriever:
+          modernSCM:
+            scm:
+              git:
+                remote: "https://github.com/omstu-gpn/jenkins-aid-lib.git"

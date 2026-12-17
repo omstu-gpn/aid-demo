@@ -1,0 +1,3 @@
+[submodule "ci/shared-library"]
+	path = ci/shared-library
+	url = https://github.com/omstu-gpn/jenkins-aid-lib.git

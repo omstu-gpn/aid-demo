@@ -1,0 +1,55 @@
+services:
+  jenkins:
+    build:
+      context: ../..
+      dockerfile: docker/Jenkins.Dockerfile
+    container_name: aid-jenkins
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+      - "50000:50000"
+    environment:
+      CASC_JENKINS_CONFIG: /var/jenkins_home/casc/casc.yaml
+      JAVA_OPTS: "-Djenkins.install.runSetupWizard=false"
+      AGENT_SSH_PASSWORD: "${AGENT_SSH_PASSWORD:-jenkins-demo}"
+      JENKINS_ADMIN_PASSWORD: "${JENKINS_ADMIN_PASSWORD:-admin}"
+    volumes:
+      - jenkins_home:/var/jenkins_home
+      - ../../docker/infra/Jenkins/casc.yaml:/var/jenkins_home/casc/casc.yaml:ro
+      - ../shared-library:/var/jenkins_home/shared-library:ro
+
+  agent-java:
+    build:
+      context: ../..
+      dockerfile: docker/JavaBuildAgent.Dockerfile
+      args:
+        AGENT_PASSWORD: "${AGENT_SSH_PASSWORD:-jenkins-demo}"
+    container_name: aid-agent-java
+    restart: unless-stopped
+    volumes:
+      - ../../:/workspace:ro
+
+  agent-dotnet:
+    build:
+      context: ../..
+      dockerfile: docker/dotNetBuildAgent.Dockerfile
+      args:
+        AGENT_PASSWORD: "${AGENT_SSH_PASSWORD:-jenkins-demo}"
+    container_name: aid-agent-dotnet
+    restart: unless-stopped
+    volumes:
+      - ../../:/workspace:ro
+
+  agent-python:
+    build:
+      context: ../..
+      dockerfile: docker/PythonBuildAgent.Dockerfile
+      args:
+        AGENT_PASSWORD: "${AGENT_SSH_PASSWORD:-jenkins-demo}"
+    container_name: aid-agent-python
+    restart: unless-stopped
+    volumes:
+      - ../../:/workspace:ro
+
+volumes:
+  jenkins_home:
